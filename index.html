@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Votre recommandation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1814;
+    --rust: #B85C2A;
+    --muted: #8C8578;
+    --card-bg: #FDFAF5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .company-block {
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .company-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .company-tagline {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .company-contact {
+    font-size: 0.8rem;
+    color: var(--rust);
+    margin-top: 0.3rem;
+    font-weight: 500;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.15s forwards;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 0.5px;
+    background: #C8C0B0;
+  }
+
+  .divider-text {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .book-card {
+    background: var(--card-bg);
+    border: 0.5px solid #D8D0C0;
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.3s forwards;
+  }
+
+  .book-number {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .book-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .book-author {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+
+  .book-publisher {
+    font-size: 0.75rem;
+    color: #A89E90;
+    font-style: normal;
+    margin-top: -0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .book-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border: 0.5px solid var(--rust);
+    border-radius: 20px;
+    padding: 4px 12px;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.45s forwards;
+    line-height: 1.6;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- ① Infos entreprise — à personnaliser -->
+  <div class="company-block">
+    <div class="company-name">NEBU</div>
+    <div class="company-tagline">Laissez le hasard guider votre curiosité !</div>
+    <div class="company-contact">antoinedesrochersgodin@gmail.com &nbsp;·&nbsp; chanel.vincentd@gmail.com</div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Notre recommandation pour vous</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ② Carte du livre (remplie par le JS) -->
+  <div class="book-card">
+    <div class="book-number" id="bookNumber"></div>
+    <div class="book-title" id="bookTitle"></div>
+    <div class="book-author" id="bookAuthor"></div>
+    <div class="book-publisher" id="bookPublisher"></div>
+    <span class="book-tag" id="bookTag"></span>
+  </div>
+
+  <div class="footer-note">
+    Merci d'avoir assisté à notre présentation.<br>
+    On espère que cette lecture vous inspire !
+  </div>
+
+</div>
+
+<script>
+  // ③ Liste des 8 livres — à compléter ou modifier
+  const livres = [
+    {
+      titre: "C'est quoi la sérendipité ?",
+      sous_titre: "80 découvertes dues au hasard qui ont bouleversé le cours de l'histoire",
+      auteur: "Danièle Bourcier & Pek van Andel",
+      editeur: "",
+      tag: "Histoire des sciences"
+    },
+    {
+      titre: "Le hasard sauvage",
+      sous_titre: "Comment la chance nous trompe",
+      auteur: "Nassim Nicholas Taleb",
+      editeur: "",
+      tag: "Philosophie"
+    },
+    {
+      titre: "The Filter Bubble",
+      sous_titre: "What the Internet is hiding from you",
+      auteur: "Eli Pariser",
+      editeur: "",
+      tag: "Numérique"
+    },
+    {
+      titre: "Culture numérique",
+      sous_titre: "",
+      auteur: "Dominique Cardon",
+      editeur: "",
+      tag: "Société"
+    },
+    {
+      titre: "La revanche des bibliothécaires",
+      sous_titre: "",
+      auteur: "Tom Gauld",
+      editeur: "",
+      tag: "Humour & BD"
+    },
+    {
+      titre: "Le capital algorithmique",
+      sous_titre: "",
+      auteur: "Jonathan Durand Folco",
+      editeur: "",
+      tag: "Économie"
+    },
+    {
+      titre: "Planning Our Future Libraries",
+      sous_titre: "Blueprints for 2025",
+      auteur: "Kim Leeder & Eric Frierson (dir.)",
+      editeur: "American Library Association",
+      tag: "Bibliothéconomie"
+    },
+    {
+      titre: "Le beau livre de l'astronomie",
+      sous_titre: "",
+      auteur: "Jim Bell",
+      editeur: "",
+      tag: "Sciences"
+    }
+  ];
+
+  // ④ Sélection aléatoire à chaque visite
+  const livre = livres[Math.floor(Math.random() * livres.length)];
+  const index = livres.indexOf(livre) + 1;
+
+  document.getElementById("bookNumber").textContent =
+    "Suggestion #" + index + " sur " + livres.length;
+
+  document.getElementById("bookTitle").textContent = livre.titre;
+
+  document.getElementById("bookAuthor").textContent =
+    livre.sous_titre
+      ? livre.auteur + " — " + livre.sous_titre
+      : livre.auteur;
+
+  document.getElementById("bookPublisher").textContent = livre.editeur || "";
+
+  document.getElementById("bookTag").textContent = livre.tag;
+</script>
+
+</body>
+</html>
